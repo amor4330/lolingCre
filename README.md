@@ -55,21 +55,7 @@ http://localhost:8080 접속 → React 앱이 표시됩니다.
 
 ### 개발 모드 (프론트 핫리로드)
 
-프론트만 따로 dev 서버를 띄울 수도 있습니다.
-
 ```bash
 cd front
 npm run dev    # http://localhost:3000
-```
-
-이 경우 백엔드는 API 서버 역할만 합니다.
-
-## 설정
-
-DB 접속 정보: [back/src/main/resources/application.properties](back/src/main/resources/application.properties)
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/lolingcre
-spring.datasource.username=postgres
-spring.datasource.password=postgres
 ```
