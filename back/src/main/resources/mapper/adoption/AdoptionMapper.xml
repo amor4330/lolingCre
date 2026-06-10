@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lolingcre.backend.adoption.mapper.AdoptionMapper">
+    <select id="findAllAdoptions" resultType="com.lolingcre.backend.adoption.dto.AdoptionDto">
+        <![CDATA[
+        SELECT
+            morph_name,
+            name,
+            hatch_dt,
+            gender,
+            price,
+            status,
+            description,
+            sold_at,
+            growth
+        FROM gacko
+        ORDER BY crt_dt desc
+        ]]>
+    </select>
+</mapper>

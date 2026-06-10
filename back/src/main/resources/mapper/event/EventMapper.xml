@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lolingcre.backend.event.mapper.EventMapper">
+    <select id="findAllEvents" resultType="com.lolingcre.backend.event.dto.EventDto">
+        <![CDATA[
+        SELECT
+            name,
+            venue,
+            start_at,
+            end_at,
+            description,
+            link_url,
+            is_active
+        FROM event
+        ORDER BY start_at ASC
+        ]]>
+    </select>
+
+    <select id="findEventsByMonth" resultType="com.lolingcre.backend.event.dto.EventDto">
+        <![CDATA[
+        SELECT
+            name,
+            venue,
+            start_at,
+            end_at,
+            description,
+            link_url,
+            is_active
+        FROM event
+        WHERE start_at < #{rangeEndAt}
+            AND end_at >= #{rangeStartAt}
+        ORDER BY start_at ASC
+        ]]>
+    </select>
+</mapper>

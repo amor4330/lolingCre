@@ -1,69 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lilita+One&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* Colors — Loling Cre lavender palette */
-  --color-primary: #2b1f4e;
+  /* ───────────────────────────────────────────────
+     Loling Cre — Pastel Periwinkle palette
+     Signature tone sampled from the logo: #b6b4d7
+     ─────────────────────────────────────────────── */
+
+  --color-primary: #463d7a;
   --color-on-primary: #ffffff;
-  --color-primary-container: #7e6cb5;
+  --color-primary-container: #8d7fc9;
   --color-on-primary-container: #ffffff;
 
-  --color-secondary: #6b5aa3;
+  --color-secondary: #6f63ad;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #d8cff0;
-  --color-on-secondary-container: #2b1f4e;
+  --color-secondary-container: #dad4f1;
+  --color-on-secondary-container: #2f2858;
 
-  --color-tertiary: #5b3fa3;
+  --color-tertiary: #7c5fc0;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #9b7bc8;
-  --color-on-tertiary-container: #ffffff;
+  --color-tertiary-container: #c9bdec;
+  --color-on-tertiary-container: #2c2152;
 
-  --color-background: #f5f1fb;
-  --color-on-background: #1f1530;
+  /* Pastel periwinkle washes — the whole site reads lavender, not white */
+  --color-background: #e8e5f5;
+  --color-on-background: #2a2450;
 
-  --color-surface: #f5f1fb;
-  --color-on-surface: #1f1530;
-  --color-on-surface-variant: #4a3f63;
+  --color-surface: #ece9f7;
+  --color-on-surface: #2a2450;
+  --color-on-surface-variant: #534a7c;
 
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #efe9f7;
-  --color-surface-container: #e6def2;
-  --color-surface-container-high: #ddd3ec;
-  --color-surface-container-highest: #cdc1e2;
+  --color-surface-container-low: #f5f2fc;
+  --color-surface-container: #ebe7f7;
+  --color-surface-container-high: #e1dcf2;
+  --color-surface-container-highest: #d5ceec;
 
-  --color-surface-tint: #7e6cb5;
-  --color-outline: #7a6f93;
-  --color-outline-variant: #c8bee3;
+  --color-surface-tint: #8d7fc9;
+  --color-outline: #7d72a3;
+  --color-outline-variant: #c6bde4;
 
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
 
+  /* Brand signature — the exact logo periwinkle */
+  --color-periwinkle: #b6b4d7;
+
   /* Accent Fixed Tones */
-  --color-primary-fixed: #d8cff0;
-  --color-primary-fixed-dim: #b9aada;
-  --color-on-primary-fixed: #1a0e3d;
+  --color-primary-fixed: #ddd6f4;
+  --color-primary-fixed-dim: #bbafe3;
+  --color-on-primary-fixed: #1f1546;
 
-  --color-secondary-fixed: #e4dcf5;
-  --color-secondary-fixed-dim: #c8bee3;
-  --color-on-secondary-fixed: #2b1f4e;
+  --color-secondary-fixed: #e6e1f7;
+  --color-secondary-fixed-dim: #cec5ec;
+  --color-on-secondary-fixed: #2a2450;
 
-  --color-tertiary-fixed: #ebe1f7;
-  --color-tertiary-fixed-dim: #c8b4e4;
-  --color-on-tertiary-fixed: #2b1148;
+  --color-tertiary-fixed: #ece4f9;
+  --color-tertiary-fixed-dim: #d0bff0;
+  --color-on-tertiary-fixed: #2b1f54;
 
-  /* Typography */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", var(--font-sans);
+  /* Typography — Pretendard carries Korean + Latin body,
+     Plus Jakarta for display, Lilita One for the logo wordmark */
+  --font-sans: "Pretendard", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Pretendard", sans-serif;
   --font-logo: "Lilita One", var(--font-display);
 
-  /* Elevation */
-  --shadow-gecko: 0 4px 12px rgba(75, 60, 130, 0.10);
-  --shadow-gecko-hover: 0 12px 24px rgba(75, 60, 130, 0.16);
+  /* Elevation — soft periwinkle shadows */
+  --shadow-gecko: 0 6px 22px rgba(70, 61, 122, 0.10);
+  --shadow-gecko-hover: 0 18px 40px rgba(70, 61, 122, 0.20);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-on-background font-sans antialiased;
+    @apply text-on-background font-sans antialiased;
+    background-color: var(--color-background);
+    /* Layered pastel gradient mesh — atmosphere instead of a flat fill */
+    background-image:
+      radial-gradient(58% 44% at 12% -4%, rgba(176, 168, 230, 0.55), transparent 70%),
+      radial-gradient(50% 40% at 102% 6%, rgba(201, 189, 236, 0.55), transparent 68%),
+      radial-gradient(70% 50% at 50% 108%, rgba(182, 180, 215, 0.45), transparent 70%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* Fine grain overlay for tactile, non-digital softness */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Keep app content above the grain layer */
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Custom periwinkle scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary-fixed-dim);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary);
+    background-clip: content-box;
   }
 }
 
@@ -71,4 +130,24 @@
   .bento-card {
     @apply transition-all duration-300 hover:shadow-gecko-hover hover:-translate-y-1;
   }
+
+  /* Soft frosted glass surface for floating panels */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  /* Animated periwinkle aurora blob for hero / section atmosphere */
+  .aurora-blob {
+    filter: blur(60px);
+    animation: blob-float 12s ease-in-out infinite;
+  }
+}
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(24px, -28px) scale(1.08); }
+  66% { transform: translate(-20px, 18px) scale(0.94); }
 }

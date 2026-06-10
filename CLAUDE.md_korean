@@ -1,0 +1,41 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 개요
+
+`lolingCre`는 크레스티드 게코 분양 사이트를 위한 모노레포입니다. React 프론트엔드(`front/`)를 정적 파일로 빌드하면 Spring Boot 백엔드(`back/`)가 이를 그대로 서빙합니다. 운영 환경에서 별도의 웹 서버는 없습니다.
+
+## 아키텍처
+
+- **단일 오리진 배포.** `back/.../config/WebConfig.java`가 리소스 핸들러 `/**`를 `file:../front/dist/`로 매핑하고 `/`를 `index.html`로 포워딩합니다. 즉 백엔드가 프론트엔드 빌드 산출물을 정적 파일로 서빙하므로, 백엔드가 UI를 제공하려면 먼저 React 앱을 빌드해 `front/dist/`가 채워져 있어야 합니다. 경로가 상대 경로이므로 `bootRun`은 반드시 `back/`에서 실행해야 합니다.
+- **현재 백엔드는 UI 서빙 전용.** `application.properties`에 MyBatis 3.0.3 + PostgreSQL(DB명 `lolingcre`)이 설정되어 있지만, 아직 컨트롤러·서비스·MyBatis 매퍼가 없습니다. `mybatis.mapper-locations`는 `classpath:mapper/**/*.xml`(즉 `back/src/main/resources/mapper/`)를 가리키므로, 데이터 계층을 추가할 때 해당 디렉터리를 만들면 됩니다. `map-underscore-to-camel-case`가 켜져 있습니다.
+- **프론트엔드는 라우터 없는 SPA.** `App.tsx`가 `src/types.ts`의 `Page` 유니온 타입으로 된 `currentPage` 상태를 들고, `src/pages/`의 페이지 컴포넌트를 switch로 전환합니다. 네비게이션은 `setPage`를 하위로 내려주는 방식입니다(예: `Header`, `Footer`, `CustomerPage`). react-router는 사용하지 않습니다. 페이지를 추가하려면 `Page` 유니온과 `App.tsx`의 `switch`를 함께 확장해야 합니다.
+- **콘텐츠는 `src/data/`에** 타입이 지정된 TS 모듈(`geckos.ts`, `events.ts`)로 들어 있으며 백엔드에서 받아오지 않습니다.
+- **스타일링**은 `@tailwindcss/vite` 플러그인을 통한 Tailwind CSS 4입니다(`tailwind.config.js` 없음). `bg-surface`, `text-on-secondary-container` 같은 커스텀 시맨틱 컬러 토큰을 사용합니다. 페이지 전환은 `motion/react`를 사용합니다.
+
+## 명령어
+
+프론트엔드 (`cd front`):
+- `npm install` — 의존성 설치
+- `npm run dev` — http://localhost:3000 에서 Vite 개발 서버 실행 (핫 리로드, 프론트 단독 작업용)
+- `npm run build` — `front/dist/`로 빌드 (백엔드가 UI를 서빙하기 전에 필요)
+- `npm run lint` — 타입 체크만 수행 (`tsc --noEmit`); ESLint는 없음
+- `npm run clean` — `dist/` 삭제
+
+백엔드 (`cd back`):
+- `./gradlew bootRun` — http://localhost:8080 에서 실행 (`../front/dist/` 서빙)
+- `./gradlew test` — 전체 테스트 실행 (JUnit 5)
+- `./gradlew test --tests 'com.lolingcre.backend.BackendApplicationTests'` — 단일 테스트 클래스 실행
+- `./gradlew build` — 테스트 포함 전체 빌드
+
+## 전체 실행 (운영 유사 환경)
+
+1. `cd front && npm install && npm run build`
+2. `cd back && ./gradlew bootRun` → http://localhost:8080 접속
+
+## 참고
+
+- JDK 21, Node.js, 그리고 DB명 `lolingcre`로 설정된 로컬 PostgreSQL이 필요합니다(`application.properties`의 자격 증명은 `postgres`/`postgres`).
+- 이 프론트엔드는 Google AI Studio 앱("Crested Sanctuary", `front/metadata.json` 참고)에서 생성되었습니다. `@google/genai`가 프론트엔드 의존성으로 들어 있고 `GEMINI_API_KEY`가 `vite.config.ts`(`process.env.GEMINI_API_KEY`)로 연결되어 있지만, 아직 `src` 어디에서도 사용되지 않습니다. 로컬에서 쓰려면 `front/.env.local`에 `GEMINI_API_KEY`를 설정하세요. AI Studio는 런타임에 `GEMINI_API_KEY`와 `APP_URL`을 자동 주입합니다.
+- Vite의 `@` 별칭은 `front/` 루트로 해석됩니다.

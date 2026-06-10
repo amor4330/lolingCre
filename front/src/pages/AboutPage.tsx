@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import aboutImg from '../data/about.jpg';
 import {
   MapPin,
   PawPrint,
@@ -41,7 +42,7 @@ export const AboutPage = () => {
         <div className="flex-1 relative group">
           <div className="absolute inset-0 bg-secondary-container/30 rounded-full blur-[100px] animate-pulse"></div>
           <img
-            src="/src/data/about.jpg"
+            src={aboutImg}
             alt="Gecko"
             className="relative z-10 w-full h-auto rounded-[32px] shadow-2xl transform group-hover:scale-[1.02] transition-transform duration-700"
           />

@@ -1,7 +1,10 @@
-import { motion } from 'motion/react';
-import { ShoppingBag } from 'lucide-react';
-import logoUrl from '../assets/롤링크레_인쇄용-로고.png';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { featuredGeckos } from '../data/geckos';
+import main1 from '../assets/main1.jpg';
+import main2 from '../assets/main2.jpg';
+import main3 from '../assets/main3.jpg';
 import {
   events,
   getEventStatus,
@@ -9,6 +12,8 @@ import {
   sortEventsForDisplay,
   type EventStatus,
 } from '../data/events';
+
+const heroSlides = [main1, main2, main3];
 
 const STATUS_STYLES: Record<EventStatus, string> = {
   '진행 중': 'bg-primary text-on-primary',
@@ -60,32 +65,114 @@ export const HomePage = () => {
   const calendar = buildCalendar(now);
   const sortedEvents = sortEventsForDisplay(now, events);
 
+  const [slide, setSlide] = useState(0);
+  const goTo = (i: number) => setSlide((i + heroSlides.length) % heroSlides.length);
+
+  useEffect(() => {
+    const id = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 5000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      {/* Hero Section */}
-      <section className="relative h-[800px] w-full overflow-hidden flex items-end justify-center">
-        <div className="absolute inset-0 z-0 bg-gradient-to-b from-primary-fixed via-surface-container-low to-surface">
-          <img
-            src={logoUrl}
-            alt="Loling Cre"
-            className="w-full h-full object-contain object-center drop-shadow-2xl"
+      {/* Hero Section — large photo carousel */}
+      <section className="relative min-h-[88vh] w-full overflow-hidden flex items-end">
+        {/* Crossfading background photos with a slow zoom */}
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={slide}
+            src={heroSlides[slide]}
+            alt="크레스티드 게코"
+            initial={{ opacity: 0, scale: 1.12 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ opacity: { duration: 1 }, scale: { duration: 6, ease: 'easeOut' } }}
+            className="absolute inset-0 w-full h-full object-cover object-position z-0"
           />
+        </AnimatePresence>
+        {/* Carousel arrows */}
+        <button
+          onClick={() => goTo(slide - 1)}
+          aria-label="이전 사진"
+          className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full glass-panel text-primary flex items-center justify-center hover:bg-white/80 transition-all"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={() => goTo(slide + 1)}
+          aria-label="다음 사진"
+          className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full glass-panel text-primary flex items-center justify-center hover:bg-white/80 transition-all"
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        {/* Content (bottom-left, editorial) */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 pb-20 md:pb-28">
+          <div className="max-w-2xl">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12 }}
+              className="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold text-primary leading-[1.1] tracking-tight mb-6 drop-shadow-[0_2px_10px_rgba(255,255,255,0.7)]"
+            >
+              작은 정글에서 찾은<br />가장 사랑스러운 친구
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.24 }}
+              className="text-base md:text-xl font-sans max-w-xl text-on-surface-variant mb-10 leading-relaxed drop-shadow-[0_1px_6px_rgba(255,255,255,0.8)]"
+            >
+              건강한 혈통과 정성스러운 케어로 길러낸 크레스티드 게코.<br className="hidden md:block" />
+              아잔틱 &amp; 초초 전문 브리딩샵 롤링크레에서 만나보세요.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.36 }}
+              className="flex flex-wrap items-center gap-4"
+            >
+              <button className="bg-white hover:bg-primary-fixed text-primary px-9 py-4 rounded-2xl font-display font-bold text-sm tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl">
+                분양 둘러보기
+              </button>
+              <button className="glass-panel hover:bg-white/25 text-white px-9 py-4 rounded-2xl font-display font-bold text-sm tracking-widest transition-all duration-300 hover:scale-105 active:scale-95">
+                매장 안내
+              </button>
+            </motion.div>
+          </div>
         </div>
-        <div className="relative z-10 text-center px-4 pb-20">
-          <h1 className="text-6xl md:text-8xl font-logo mb-6 tracking-normal leading-none text-primary drop-shadow-lg">
-            LOLING CRE
-          </h1>
-          <p className="text-lg md:text-xl font-sans max-w-2xl mx-auto text-on-surface-variant mb-10 leading-relaxed font-light">
-            크레스티드게코 아잔틱 &amp; 초초 전문 브리딩샵
-          </p>
-          <button className="bg-primary-container hover:bg-primary text-white px-10 py-4 rounded-xl font-display font-bold text-sm tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl">
-            EXPLORE COLLECTION
-          </button>
+
+        {/* Carousel dots */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3">
+          {heroSlides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`${i + 1}번째 사진`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                i === slide ? 'w-8 bg-white' : 'w-2.5 bg-white/45 hover:bg-white/70'
+              }`}
+            />
+          ))}
         </div>
+
+        {/* Scroll hint (desktop) */}
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="absolute bottom-8 right-8 z-20 hidden lg:flex flex-col items-center gap-2 text-white/70"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em]">Scroll</span>
+          <div className="w-5 h-8 rounded-full border-2 border-white/50 flex justify-center pt-1.5">
+            <div className="w-1 h-1.5 rounded-full bg-white/70" />
+          </div>
+        </motion.div>
       </section>
 
       {/* Split Section (Calendar & Slider) */}
@@ -202,7 +289,7 @@ export const HomePage = () => {
       </section>
 
       {/* The Crestie Heaven Standard */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-gradient-to-b from-surface to-surface-container-low">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-display font-bold text-primary mb-16">The Crestie Heaven Standard</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

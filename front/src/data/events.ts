@@ -7,16 +7,6 @@ export interface ShopEvent {
 
 export type EventStatus = '예정' | '진행 중' | '종료';
 
-export const events: ShopEvent[] = [
-  { name: '코리아애니멀포럼', venue: '수원 메쎄', start: '2026-08-15T00:00', end: '2026-05-16T18:00' },
-  { name: '코리아애니멀포럼', venue: '수원 메쎄', start: '2026-05-15T00:00', end: '2026-05-16T18:00' },
-  { name: '코리아애니멀포럼', venue: '수원 메쎄', start: '2026-04-28T00:00', end: '2026-04-30T18:00' },
-  { name: '코리아애니멀포럼', venue: '수원 메쎄', start: '2026-04-25T00:00', end: '2026-04-26T18:00' },
-  { name: '파충류동반자', venue: '대전 컨벤션센터', start: '2026-04-11T00:00', end: '2026-04-12T18:00' },
-  { name: '파충류 동반자', venue: '수원 컨벤션센터', start: '2026-02-21T00:00', end: '2026-02-22T18:00' },
-  { name: '대구 밀림 페어', start: '2026-01-31T00:00', end: '2026-02-01T00:00' },
-];
-
 export const getEventStatus = (now: Date, start: Date, end: Date): EventStatus => {
   if (now.getTime() > end.getTime()) return '종료';
   if (now.getTime() < start.getTime()) return '예정';
